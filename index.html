@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jogo da Crônica: O Menino e o Poço</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* Reset e fontes */
+  * {
+    box-sizing: border-box;
+    transition: all 0.4s ease;
+  }
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1c1c2b, #3a3a5c);
+    color: #f0f0f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .game-container {
+    width: 90%;
+    max-width: 720px;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 40px 50px 50px 50px;
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1, h2 {
+    margin: 0 0 30px 0;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1.2px;
+  }
+  h1 {
+    font-size: 2.8rem;
+    color: #76baff;
+  }
+  h2 {
+    font-size: 1.8rem;
+    color: #a0c4ff;
+    font-style: italic;
+  }
+  #content {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #dde7ff;
+    min-height: 250px;
+    margin-bottom: 40px;
+    max-width: 700px;
+    text-align: justify;
+  }
+  .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  button {
+    background: linear-gradient(135deg, #4a90e2, #357ABD);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(74,144,226,0.6);
+    flex-grow: 1;
+    max-width: 220px;
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+  button:hover {
+    background: linear-gradient(135deg, #2d69b3, #1f4580);
+    box-shadow: 0 8px 16px rgba(20,70,130,0.8);
+  }
+  .ending {
+    font-style: italic;
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.12);
+    color: #b8d2ff;
+    font-weight: 500;
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.2);
+  }
+  .footer {
+    margin-top: 35px;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #8899bb;
+  }
+</style>
+</head>
+<body>
+
+  <div class="game-container" id="game">
+
+    <h1>Jogo da Crônica</h1>
+    <h2><em>O Menino e o Poço</em> – Rubem Braga</h2>
+
+    <div id="content">
+      <p>
+        Numa tarde de verão, um menino caminhava pela estrada de terra perto de sua casa. 
+        O sol começava a se pôr, tingindo o céu de tons dourados e alaranjados.
+      </p>
+      <p>
+        De repente, ele notou um poço antigo, esquecido, coberto por folhas secas e musgo. 
+        Curioso, ele se aproximou e olhou para dentro, intrigado com o mistério que aquele poço escondia.
+      </p>
+      <p>O que o menino deve fazer?</p>
+
+      <div class="button-group">
+        <button onclick="choosePath('explorar')">Explorar o poço</button>
+        <button onclick="choosePath('seguir')">Seguir seu caminho</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const content = document.getElementById('content');
+
+    function choosePath(option) {
+      if(option === 'explorar') {
+        content.innerHTML = `
+          <p>
+            O menino decidiu explorar o poço, desceu com cuidado pela borda escorregadia, iluminando o caminho com uma lanterna que sempre carregava.
+            Lá embaixo, encontrou um pequeno animal preso entre as pedras — um filhote de passarinho, tremendo de medo.
+          </p>
+          <p>
+            Seu coração apertou, e ele pensou no que poderia fazer para ajudar aquela pequena criatura indefesa.
+          </p>
+          <p>O que ele deve fazer agora?</p>
+          <div class="button-group">
+            <button onclick="choosePath('salvar')">Tentar salvar o animal</button>
+            <button onclick="choosePath('ignorar')">Ignorar e subir</button>
+          </div>
+        `;
+      } else if(option === 'seguir') {
+        content.innerHTML = `
+          <p>
+            O menino decidiu que o poço era um mistério melhor deixado para outro dia.
+            Continuou sua caminhada, sentindo a brisa fresca e ouvindo o canto distante dos pássaros.
+          </p>
+          <p>
+            Às vezes, a curiosidade é grande, mas a prudência também é necessária.
+          </p>
+          <div class="ending">
+            <p><strong>Fim 1 – O caminho seguro:</strong><br> Ele viveu uma vida tranquila, mas sempre se perguntou o que havia naquele poço. A dúvida ficou ali, suave, como uma história que ele nunca terminou de contar.</p>
+          </div>
+          <button class="button" onclick="restart()">Jogar novamente</button>
+        `;
+      } else if(option === 'salvar') {
+        content.innerHTML = `
+          <p>
+            Com muito cuidado, o menino conseguiu libertar o filhote, sentindo a alegria crescer em seu peito.
+            Ele levou o passarinho para um lugar seguro e o alimentou até que pudesse voar sozinho.
+          </p>
+          <p>
+            Aquela experiência transformou o menino — ele aprendeu que, mesmo nas pequenas ações, podemos fazer a diferença.
+          </p>
+          <div class="ending">
+            <p><strong>Fim 2 – O herói compassivo:</strong><br> Um ato simples de bondade que fez toda a diferença na vida daquele passarinho... e também na dele.</p>
+          </div>
+          <button class="button" onclick="restart()">Jogar novamente</button>
+        `;
+      } else if(option === 'ignorar') {
+        content.innerHTML = `
+          <p>
+            O menino sentiu medo de se arriscar e decidiu deixar o filhote para trás, subindo cuidadosamente pela borda do poço.
+            Ao chegar ao topo, uma mistura de alívio e tristeza o acompanhou.
+          </p>
+          <p>
+            Às vezes, deixamos o medo calar nossas escolhas e perdemos momentos que poderiam mudar tudo.
+          </p>
+          <div class="ending">
+            <p><strong>Fim 3 – O momento perdido:</strong><br> Uma lição valiosa sobre coragem e oportunidade, mesmo que venha acompanhada de arrependimento.</p>
+          </div>
+          <button class="button" onclick="restart()">Jogar novamente</button>
+        `;
+      }
+    }
+
+    function restart() {
+      content.innerHTML = `
+        <p>
+          Numa tarde de verão, um menino caminhava pela estrada de terra perto de sua casa. 
+          O sol começava a se pôr, tingindo o céu de tons dourados e alaranjados.
+        </p>
+        <p>
+          De repente, ele notou um poço antigo, esquecido, coberto por folhas secas e musgo. 
+          Curioso, ele se aproximou e olhou para dentro, intrigado com o mistério que aquele poço escondia.
+        </p>
+        <p>O que o menino deve fazer?</p>
+        <div class="button-group">
+          <button onclick="choosePath('explorar')">Explorar o poço</button>
+          <button onclick="choosePath('seguir')">Seguir seu caminho</button>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
